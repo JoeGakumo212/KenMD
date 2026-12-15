@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Payslip · KenMD{% endblock %}
+{% block content %}
+<div class="actions no-print">
+  <a class="btn btn-ghost" href="/reports/payslip">Back to payslips</a>
+  <button class="btn btn-primary" type="button" onclick="window.print()" style="margin-top:0;">Print / Save PDF</button>
+</div>
+<article class="slip">
+  <div class="slip-head">
+    <div>
+      <div class="mark">M</div>
+      <h2 style="margin:8px 0 0;">KenMD Payslip</h2>
+      <p class="muted" style="margin:4px 0 0;">{{ months[item.month - 1] }} {{ item.year }}</p>
+    </div>
+    <div class="right">
+      <strong>{{ user.full_name }}</strong>
+      <div>{{ user.staff_no }}</div>
+      <div class="muted">{{ user.job_title }}</div>
+    </div>
+  </div>
+  <div class="two" style="margin-top:18px;">
+    <table>
+      <thead><tr><th colspan="2">Earnings</th></tr></thead>
+      <tbody>
+        <tr><td>Basic pay</td><td class="right">{{ money(item.basic_pay) }}</td></tr>
+        <tr><td>Allowances</td><td class="right">{{ money(item.allowances) }}</td></tr>
+        <tr><td><strong>Gross pay</strong></td><td class="right"><strong>{{ money(item.gross_pay) }}</strong></td></tr>
+      </tbody>
+    </table>
+    <table>
+      <thead><tr><th colspan="2">Deductions</th></tr></thead>
+      <tbody>
+        <tr><td>PAYE</td><td class="right">{{ money(item.paye) }}</td></tr>
+        <tr><td>NSSF</td><td class="right">{{ money(item.nssf) }}</td></tr>
+        <tr><td>SHIF</td><td class="right">{{ money(item.shif) }}</td></tr>
+        <tr><td>Housing levy</td><td class="right">{{ money(item.housing_levy) }}</td></tr>
+        <tr><td>Other</td><td class="right">{{ money(item.other_deductions) }}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top:18px;font-size:18px;">Net pay: <strong>KES {{ money(item.net_pay) }}</strong></p>
+</article>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Downloads · KenMD{% endblock %}
+{% block content %}
+<h2 class="page-title">Downloads</h2>
+<div class="card" style="padding:0;">
+  <table>
+    <thead><tr><th>Document</th><th>Category</th><th></th></tr></thead>
+    <tbody>
+      {% for item in items %}
+      <tr>
+        <td><strong>{{ item.title }}</strong><div class="muted">{{ item.description }}</div></td>
+        <td>{{ item.category }}</td>
+        <td><a class="edit-link" href="/reports/downloads/{{ item.id }}">Open</a></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="3" class="empty">No documents published yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

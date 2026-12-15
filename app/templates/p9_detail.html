@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}P9 {{ record.year }} · KenMD{% endblock %}
+{% block content %}
+<div class="actions no-print">
+  <a class="btn btn-ghost" href="/reports/p9">Back to P9 forms</a>
+  <button class="btn btn-primary" type="button" onclick="window.print()" style="margin-top:0;">Print / Save PDF</button>
+</div>
+<article class="slip">
+  <div class="slip-head">
+    <div>
+      <div class="mark">M</div>
+      <h2 style="margin:8px 0 0;">Kenya Revenue Authority</h2>
+      <p class="muted" style="margin:4px 0 0;">Tax Deduction Card (P9) · {{ record.year }}</p>
+    </div>
+    <div class="right">
+      <strong>KenMD · Mock Limited</strong>
+      <div class="muted">Employer PIN: P000000000K</div>
+    </div>
+  </div>
+  <div class="two" style="margin-top:18px;">
+    <div>
+      <div class="muted">Employee</div>
+      <strong>{{ user.full_name }}</strong>
+      <div>Staff No. {{ user.staff_no }}</div>
+      <div>KRA PIN: A000000000X</div>
+    </div>
+    <div class="right">
+      <div class="muted">Year of income</div>
+      <strong>{{ record.year }}</strong>
+    </div>
+  </div>
+  <table style="margin-top:18px;">
+    <tbody>
+      <tr><td>Total taxable pay</td><td class="right">KES {{ money(record.taxable_pay) }}</td></tr>
+      <tr><td>PAYE tax deducted</td><td class="right">KES {{ money(record.tax_paid) }}</td></tr>
+      <tr><td>NSSF contribution</td><td class="right">KES {{ money(record.nssf) }}</td></tr>
+      <tr><td>SHIF contribution</td><td class="right">KES {{ money(record.shif) }}</td></tr>
+      <tr><td>Affordable Housing Levy</td><td class="right">KES {{ money(record.housing_levy) }}</td></tr>
+    </tbody>
+  </table>
+  <p class="muted" style="margin-top:18px;">This is a staff self-service copy generated from KenMD payroll records. Use the official KRA P9 when filing returns.</p>
+</article>
+{% endblock %}

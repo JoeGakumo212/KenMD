@@ -20,5 +20,3 @@ Demo sign-in:
 The super user creates staff accounts from Staff accounts. Employees only see their own self-service pages.
 
 MySQL runs in Docker on port `3308`. Connection settings live in `.env`.
-# KenMD
-# KenMD

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status %}
+{% block title %}Leave Applications · KenMD{% endblock %}
+{% block content %}
+<h2 class="page-title">Leave Applications</h2>
+<div class="grid-2">
+  <form class="card" method="post" action="/hr/leave">
+    <h3>New application</h3>
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label>Leave type</label>
+    <select name="leave_type">
+      {% for kind in leave_types %}<option>{{ kind }}</option>{% endfor %}
+    </select>
+    <label>Start date</label>
+    <input type="date" name="start_date" required value="{{ today }}">
+    <label>End date</label>
+    <input type="date" name="end_date" required value="{{ today }}">
+    <label>Reason</label>
+    <textarea name="reason" placeholder="Why you need this leave"></textarea>
+    <button class="btn btn-primary" type="submit">Submit application</button>
+  </form>
+  <div class="card" style="padding:0;">
+    <table>
+      <thead>
+        <tr><th>Type</th><th>Dates</th><th>Days</th><th>Status</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr>
+          <td>{{ item.leave_type }}<div class="muted">{{ item.reason }}</div></td>
+          <td>{{ fmt_date(item.start_date) }} – {{ fmt_date(item.end_date) }}</td>
+          <td>{{ item.days }}</td>
+          <td>{{ status(item.status) }}</td>
+          <td>
+            {% if item.status == "Pending" %}
+            <form method="post" action="/hr/leave/{{ item.id }}/cancel">
+              <input type="hidden" name="csrf" value="{{ csrf }}">
+              <button class="btn btn-danger" type="submit">Cancel</button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="empty">No leave applications yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

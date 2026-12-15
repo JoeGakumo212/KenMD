@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ item.title }} · KenMD{% endblock %}
+{% block content %}
+<div class="actions no-print">
+  <a class="btn btn-ghost" href="/reports/downloads">Back to downloads</a>
+  <button class="btn btn-primary" type="button" onclick="window.print()" style="margin-top:0;">Print / Save PDF</button>
+</div>
+<article class="doc">
+  <p class="muted">{{ item.category }}</p>
+  <h2>{{ item.title }}</h2>
+  <p>{{ item.description }}</p>
+  <p>{{ item.body }}</p>
+</article>
+{% endblock %}

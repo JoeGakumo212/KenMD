@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · KenMD Employee Portal</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/static/favicon.ico" sizes="32x32">
+  <link rel="stylesheet" href="/static/css/app.css?v=19">
+</head>
+<body>
+  <div class="login-page">
+    <header class="login-nav">
+      <div class="shield-mark" aria-hidden="true">
+        <svg viewBox="0 0 80 92">
+          <path d="M40 5l28 11v22c0 20-11 34-28 44C23 72 12 58 12 38V16L40 5z"/>
+          <rect x="27" y="46" width="26" height="20" rx="4"/>
+          <path class="shackle" d="M33 46v-6a7 7 0 0 1 14 0v6"/>
+          <text x="40" y="60.5">M</text>
+        </svg>
+      </div>
+      <strong>KenMD EMR</strong>
+    </header>
+    <section class="login-card-wrap">
+      <form class="login-card" method="post" action="/login">
+        <div class="shield-mark" aria-hidden="true">
+          <svg viewBox="0 0 80 92">
+            <path d="M40 5l28 11v22c0 20-11 34-28 44C23 72 12 58 12 38V16L40 5z"/>
+            <rect x="27" y="46" width="26" height="20" rx="4"/>
+            <path class="shackle" d="M33 46v-6a7 7 0 0 1 14 0v6"/>
+            <text x="40" y="60.5">M</text>
+          </svg>
+        </div>
+        <h2>Employee sign in</h2>
+        <p class="muted">Use your KenMD work email.</p>
+        {% if flash %}
+        <div class="flash {{ flash.kind }}">{{ flash.message }}</div>
+        {% endif %}
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <label for="email">Work email</label>
+        <input id="email" name="email" type="email" autocomplete="username" required>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button class="btn btn-primary" type="submit">Sign in</button>
+      </form>
+    </section>
+  </div>
+</body>
+</html>

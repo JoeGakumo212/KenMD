@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 72">
+  <path d="M32 4l22 8.5V30c0 16-8.6 27-22 35C16.6 57 8 46 8 30V12.5L32 4z" fill="#18715c"/>
+  <rect x="22" y="36" width="20" height="16" rx="3" fill="#fff"/>
+  <path d="M26.5 36v-4.5a5.5 5.5 0 0 1 11 0V36" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="32" y="48" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="800" fill="#18715c">M</text>
+</svg>

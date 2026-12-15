@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Settings · KenMD{% endblock %}
+{% block content %}
+<h2 class="page-title">Settings</h2>
+<div class="settings-layout">
+  <form class="card" method="post" action="/settings">
+    <h3>Contact details</h3>
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <div class="form-grid">
+      <div>
+        <label for="personal_email">Personal email</label>
+        <input id="personal_email" name="personal_email" type="email" autocomplete="email" value="{{ user.personal_email }}">
+      </div>
+      <div>
+        <label for="mobile_phone">Mobile phone</label>
+        <input id="mobile_phone" name="mobile_phone" type="tel" autocomplete="tel" value="{{ user.mobile_phone }}">
+      </div>
+      <div>
+        <label for="alt_phone">Alternate phone</label>
+        <input id="alt_phone" name="alt_phone" type="tel" autocomplete="tel" value="{{ user.alt_phone }}">
+      </div>
+      <div>
+        <label for="residential_address">Residential address</label>
+        <input id="residential_address" name="residential_address" autocomplete="street-address" value="{{ user.residential_address }}">
+      </div>
+      <div>
+        <label for="postal_address">Postal address</label>
+        <input id="postal_address" name="postal_address" value="{{ user.postal_address }}">
+      </div>
+      <div>
+        <label for="post_code">Post code</label>
+        <input id="post_code" name="post_code" autocomplete="postal-code" value="{{ user.post_code }}">
+      </div>
+      <div>
+        <label for="city">City</label>
+        <input id="city" name="city" autocomplete="address-level2" value="{{ user.city }}">
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">Save details</button>
+    </div>
+  </form>
+
+  <form class="card" method="post" action="/settings/password">
+    <h3>Password</h3>
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <div class="form-stack">
+      <div>
+        <label for="current_password">Current password</label>
+        <input id="current_password" name="current_password" type="password" autocomplete="current-password" required>
+      </div>
+      <div>
+        <label for="new_password">New password</label>
+        <input id="new_password" name="new_password" type="password" autocomplete="new-password" minlength="8" required>
+      </div>
+      <div>
+        <label for="confirm_password">Confirm new password</label>
+        <input id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" minlength="8" required>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">Update password</button>
+    </div>
+  </form>
+
+  <section class="card record-row">
+    <h3>Employee details</h3>
+    <dl class="record">
+      <div><dt>Name</dt><dd>{{ user.full_name }}</dd></div>
+      <div><dt>Staff number</dt><dd>{{ user.staff_no }}</dd></div>
+      <div><dt>ID / Passport</dt><dd>{{ user.id_number or "—" }}</dd></div>
+      <div><dt>Job title</dt><dd>{{ user.job_title or "—" }}</dd></div>
+      <div><dt>Department</dt><dd>{{ user.department or "—" }}</dd></div>
+      <div><dt>Company email</dt><dd>{{ user.company_email }}</dd></div>
+    </dl>
+  </section>
+</div>
+{% endblock %}

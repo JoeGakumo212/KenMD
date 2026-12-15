@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status %}
+{% block title %}Leave Planner · KenMD{% endblock %}
+{% block content %}
+<h2 class="page-title">Leave Planner</h2>
+<div class="grid-2">
+  <form class="card" method="post" action="/hr/leave-planner">
+    <h3>Plan leave</h3>
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label>Leave type</label>
+    <select name="leave_type">{% for kind in leave_types %}<option>{{ kind }}</option>{% endfor %}</select>
+    <label>Start date</label>
+    <input type="date" name="start_date" required>
+    <label>End date</label>
+    <input type="date" name="end_date" required>
+    <label>Notes</label>
+    <textarea name="notes"></textarea>
+    <button class="btn btn-primary" type="submit">Save plan</button>
+  </form>
+  <div class="card" style="padding:0;">
+    <table>
+      <thead><tr><th>Type</th><th>Period</th><th>Notes</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for item in items %}
+        <tr>
+          <td>{{ item.leave_type }}</td>
+          <td>{{ fmt_date(item.start_date) }} – {{ fmt_date(item.end_date) }}</td>
+          <td>{{ item.notes }}</td>
+          <td>{{ status(item.status) }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="empty">No planned leave yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

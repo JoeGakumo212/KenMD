@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · KenMD Employee Portal{% endblock %}
+{% block content %}
+<section class="shortcuts">
+  <a class="shortcut teal" href="/hr/leave">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v5h5M9 13h6M9 17h4"/></svg>
+    Leave Applications
+  </a>
+  <a class="shortcut slate" href="/hr/timesheets">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
+    Timesheets
+  </a>
+  <a class="shortcut green" href="/hr/transport">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16V8l2-3h9l3 3h2v8"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/><path d="M4 12h16"/></svg>
+    Transport
+  </a>
+  <a class="shortcut navy" href="/hr/activity-plans">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M8 13h3M8 17h6"/></svg>
+    Weekly Activity Plans
+  </a>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <h2>{{ user.full_name }} <span class="badge">{{ user.staff_no }}</span></h2>
+    <a class="edit-link" href="/settings">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h4l10-10-4-4L4 16z"/><path d="m13 7 4 4"/></svg>
+      Edit
+    </a>
+  </div>
+  <div class="stats">
+    <article class="stat green">
+      <strong>{{ days_label(user.leave_balance) }}</strong>
+      <span>Leave Balance</span>
+    </article>
+    <article class="stat blue">
+      <strong>{{ days_label(user.carry_forward) }}</strong>
+      <span>Carry Forward Balance</span>
+    </article>
+    <article class="stat amber">
+      <strong>{{ days_label(user.leave_scheduled) }}</strong>
+      <span>Leave Scheduled</span>
+    </article>
+  </div>
+  <div class="profile-grid">
+    <div>
+      <dl class="field"><dt>Job Title</dt><dd>{{ user.job_title or "—" }}</dd></dl>
+      <dl class="field"><dt>Date of Birth</dt><dd>{{ fmt_date(user.date_of_birth) or "—" }}</dd></dl>
+      <dl class="field"><dt>Company Email</dt><dd>{{ user.company_email or "—" }}</dd></dl>
+      <dl class="field"><dt>Personal Email</dt><dd>{{ user.personal_email or "—" }}</dd></dl>
+      <dl class="field"><dt>Mobile Phone No.</dt><dd>{{ user.mobile_phone or "—" }}</dd></dl>
+    </div>
+    <div>
+      <dl class="field"><dt>Residential Address</dt><dd>{{ user.residential_address or "—" }}</dd></dl>
+      <dl class="field"><dt>Postal Address</dt><dd>{{ user.postal_address or "—" }}</dd></dl>
+      <dl class="field"><dt>Post Code</dt><dd>{{ user.post_code or "—" }}</dd></dl>
+      <dl class="field"><dt>City</dt><dd>{{ user.city or "—" }}</dd></dl>
+      <dl class="field"><dt>Alternate Phone No.</dt><dd>{{ user.alt_phone or "—" }}</dd></dl>
+    </div>
+  </div>
+</section>
+{% endblock %}

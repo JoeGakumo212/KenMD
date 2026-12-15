@@ -1,0 +1,23 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: kenmd-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: kenmdroot
+      MYSQL_DATABASE: kenmd_ess
+      MYSQL_USER: kenmd
+      MYSQL_PASSWORD: kenmd
+    ports:
+      - "3308:3306"
+    volumes:
+      - kenmd_mysql:/var/lib/mysql
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-ukenmd", "-pkenmd"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  kenmd_mysql:

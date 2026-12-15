@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}P9 Form · KenMD{% endblock %}
+{% block content %}
+<h2 class="page-title">P9 Form</h2>
+<div class="card" style="padding:0;">
+  <table>
+    <thead><tr><th>Year</th><th>Taxable pay</th><th>Tax paid</th><th></th></tr></thead>
+    <tbody>
+      {% for item in items %}
+      <tr>
+        <td>{{ item.year }}</td>
+        <td>KES {{ money(item.taxable_pay) }}</td>
+        <td>KES {{ money(item.tax_paid) }}</td>
+        <td><a class="edit-link" href="/reports/p9/{{ item.year }}">Open</a></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4" class="empty">No P9 forms are available yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

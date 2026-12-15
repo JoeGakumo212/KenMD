@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Payslips · KenMD{% endblock %}
+{% block content %}
+<h2 class="page-title">Payslip</h2>
+<div class="card" style="padding:0;">
+  <table>
+    <thead><tr><th>Period</th><th>Gross</th><th>Net</th><th></th></tr></thead>
+    <tbody>
+      {% for item in items %}
+      <tr>
+        <td>{{ months[item.month - 1] }} {{ item.year }}</td>
+        <td>KES {{ money(item.gross_pay) }}</td>
+        <td>KES {{ money(item.net_pay) }}</td>
+        <td><a class="edit-link" href="/reports/payslip/{{ item.id }}">Open</a></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4" class="empty">No payslips are available yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

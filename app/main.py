@@ -1,3 +1,4 @@
+import os
 from contextlib import asynccontextmanager
 from datetime import date, timedelta
 from decimal import Decimal, InvalidOperation
@@ -46,8 +47,7 @@ from app.seed import seed
 templates = Jinja2Templates(directory=str(BASE_DIR / "app" / "templates"))
 
 
-@asynccontextmanager
-async def lifespan(_app: FastAPI):
+def prepare_database() -> None:
     wait_for_db()
     Base.metadata.create_all(bind=engine)
     db = SessionLocal()
@@ -55,11 +55,49 @@ async def lifespan(_app: FastAPI):
         seed(db)
     finally:
         db.close()
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    try:
+        prepare_database()
+        app.state.database_error = None
+    except Exception:
+        if os.environ.get("VERCEL"):
+            app.state.database_error = (
+                "KenMD cannot reach its MySQL database. In the Vercel project, "
+                "set DATABASE_URL to a hosted MySQL address, then redeploy."
+            )
+        else:
+            app.state.database_error = "KenMD cannot reach MySQL. Start it with ./dev and open the portal again."
     yield
 
 
 app = FastAPI(title=APP_NAME, lifespan=lifespan)
 app.add_middleware(SessionMiddleware, secret_key=SESSION_SECRET, same_site="lax", https_only=False)
+
+
+@app.middleware("http")
+async def require_database(request: Request, call_next):
+    message = getattr(request.app.state, "database_error", None)
+    if message:
+        return HTMLResponse(
+            status_code=503,
+            content=(
+                "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">"
+                "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+                "<title>KenMD</title></head>"
+                "<body style=\"margin:0;min-height:100vh;display:grid;place-items:center;"
+                "font-family:Georgia,serif;background:#f6f3ec;color:#14332c\">"
+                "<main style=\"max-width:440px;padding:32px\">"
+                "<p style=\"letter-spacing:.08em;text-transform:uppercase;font-size:12px;color:#18715c\">KenMD EMR</p>"
+                f"<h1 style=\"font-size:28px;font-weight:500;margin:8px 0 12px\">Database not connected</h1>"
+                f"<p style=\"line-height:1.5\">{message}</p></main></body></html>"
+            ),
+        )
+    return await call_next(request)
+
+
 app.mount("/static", StaticFiles(directory=str(BASE_DIR / "app" / "static")), name="static")
 
 

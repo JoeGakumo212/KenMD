@@ -1,3 +1,4 @@
+import os
 import time
 from datetime import datetime, timezone
 
@@ -10,7 +11,7 @@ engine = create_engine(
     DATABASE_URL,
     pool_pre_ping=True,
     pool_recycle=3600,
-    connect_args={"charset": "utf8mb4"},
+    connect_args={"charset": "utf8mb4", "connect_timeout": 5},
 )
 SessionLocal = sessionmaker(bind=engine, autoflush=True, autocommit=False)
 Base = declarative_base()
@@ -28,14 +29,19 @@ def get_db():
         db.close()
 
 
-def wait_for_db(attempts: int = 40) -> None:
+def wait_for_db(attempts: int | None = None) -> None:
+    on_vercel = bool(os.environ.get("VERCEL"))
+    if attempts is None:
+        attempts = 2 if on_vercel else 40
+    pause = 0.5 if on_vercel else 2
     last_error: Exception | None = None
-    for _ in range(attempts):
+    for attempt in range(attempts):
         try:
             with engine.connect() as conn:
                 conn.execute(text("SELECT 1"))
             return
         except Exception as exc:
             last_error = exc
-            time.sleep(2)
+            if attempt < attempts - 1:
+                time.sleep(pause)
     raise RuntimeError("MySQL did not become ready") from last_error
